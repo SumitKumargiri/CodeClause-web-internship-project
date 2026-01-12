@@ -11,9 +11,40 @@
 .search-form form {
   margin: 10px 0;
 }
+/* Updated */
 .search-form input {
   width: 70%;
+  border: 1px solid #ddd;
 }
+
+/* Making the Search Button more "Active" */
+
+.search-form button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.search-form button:active {
+  transform: scale(0.98); /* Slight click effect */
+}
+
+/* Responsive Styles - Media */ 
+
+@media (max-width: 600px) {
+  .search-form input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .search-form button {
+    width: 100%;
+    margin: 0;
+  }
+  .search-form {
+    height: auto;
+    padding: 20px;
+  }
+}
+
 
 .search-form input,
 .search-form button {

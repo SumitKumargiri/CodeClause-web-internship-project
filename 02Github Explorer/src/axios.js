@@ -1,5 +1,9 @@
+// Cleaner export - Contribution
+
 import axios from "axios";
 
-export default URL = axios.create({
+const instance = axios.create({
   baseURL: "https://api.github.com",
 });
+
+export default instance; 

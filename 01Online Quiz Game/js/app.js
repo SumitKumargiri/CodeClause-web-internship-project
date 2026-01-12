@@ -85,11 +85,14 @@ const reset = () => {
     )
 }
 
+// COntribution
 const quizEnd = () => {
-    // console.log(document.getElementsByClassName("container"));
     document.getElementsByClassName("container")[0].innerHTML = `
-        <div class="col">
-            <h3 class="w-100"> Hii, you've scored ${correct} / ${total} </h3>
+        <div class="col" style="text-align:center;">
+            <h3>Hii, you've scored ${correct} / ${total}</h3>
+            <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; cursor:pointer;">
+                Play Again
+            </button>
         </div>
     `
 }
