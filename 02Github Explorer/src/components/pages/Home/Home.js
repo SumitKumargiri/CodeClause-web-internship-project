@@ -6,6 +6,10 @@ const Home = () => {
   const [query, setQuery] = useState("");
   //Users fetched from the API
   const [users, setUsers] = useState([]);
+
+  //Loading - Contribution
+  const [loading, setLoading] = useState(false);
+
   //Page
   const [page, setPage] = useState(1);
   //Per page
@@ -31,20 +35,27 @@ const Home = () => {
     setLimit(parseInt(value));
   };
 
+
+  // - Contributions
   const fetchUsers = async () => {
-    try {
-      const { data } = await axios.get("/search/users?q=" + query, {
-        params: {
-          page,
-          per_page: limit,
-        },
-      });
-      return data?.items;
-    } catch (error) {
-      console.error(error);
-      return null;
-    }
-  };
+  try {
+    setLoading(true); // Start loading
+    const { data } = await axios.get("/search/users?q=" + query, {
+      params: {
+        page,
+        per_page: limit,
+      },
+    });
+    setLoading(false); // Stop loading
+    return data?.items;
+  } catch (error) {
+    console.error(error);
+    setLoading(false); // Stop loading on error
+    return null;
+  }
+};
+
+
 
   const handleSearchUsers = async (e) => {
     e.preventDefault();
@@ -56,15 +67,16 @@ const Home = () => {
     }
   };
 
+  // Implement a "Debounced" Search - (Contribution)
   useEffect(() => {
-    const displayUsersOnChange = async () => {
+    const timer = setTimeout(() => {
       if (query) {
-        const items = await fetchUsers();
-        setUsers(items);
+        fetchUsers();
       }
-    };
-    displayUsersOnChange();
-  }, [page, limit]);
+    }, 500); // Wait for 500ms of silence
+
+    return () => clearTimeout(timer); // Cleanup timer if user types again
+  }, [query]);
 
   return (
     <div className="container">
@@ -91,6 +103,21 @@ const Home = () => {
             <button onClick={handleNextPage}>{page + 1}</button>
           </div>
         </div>
+
+        {/* --- NEW LOGIC START --- */}
+        {loading ? (
+          <h2>Loading users...</h2>
+        ) : users.length === 0 && query !== "" ? (
+          <h2>No users found for "{query}"</h2>
+        ) : users.length > 0 ? (
+          users.map((user) => {
+            return <User user={user} key={user.id} />;
+          })
+        ) : (
+          <h2>There is nothing to display...</h2>
+        )}
+        {/* --- NEW LOGIC END --- */}
+
         {users ? (
           users.map((user) => {
             return <User user={user} key={user.id} />;

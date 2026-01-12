@@ -48,11 +48,41 @@
   margin: 20px 0;
   border-radius: 10px;
 }
+
+
+/* Updated the .repo class */
 .repo {
   padding: 20px;
-  border-bottom: 1px solid #444;
+  border-bottom: 1px solid #ddd;
+  transition: background 0.3s ease;
+}
+
+.repo:hover {
+  background-color: #fff; /* Slight highlight on hover */
 }
 
 .repo a {
   color: #6cc644;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.repo a:hover {
+  text-decoration: underline;
+}
+
+.repo p {
+  color: #666;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.repo small {
+  display: inline-block;
+  background: #eee;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: #333;
 }

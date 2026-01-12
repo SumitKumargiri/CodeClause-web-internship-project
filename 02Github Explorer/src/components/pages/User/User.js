@@ -15,21 +15,27 @@ const User = () => {
   //User repos
   const [repos, setRepos] = useState([]);
 
+  // Add error state - Contribution
+  const [error, setError] = useState(null);
+
+  //Fetch user information -(contribution)
   useEffect(() => {
-    const fetchUserInformation = async () => {
-      try {
-        const response = await Promise.all([
-          axios.get(`/users/${login}`),
-          axios.get(`/users/${login}/repos`),
-        ]);
-        setUserInfo(response[0].data);
-        setRepos(response[1].data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    fetchUserInformation();
-  }, []);
+  const fetchUserInformation = async () => {
+    try {
+      setError(null); // Reset error before fetching
+      const response = await Promise.all([
+        axios.get(`/users/${login}`),
+        axios.get(`/users/${login}/repos`),
+      ]);
+      setUserInfo(response[0].data);
+      setRepos(response[1].data);
+    } catch (error) {
+      console.error(error);
+      setError("User not found or API limit reached."); // Set error message
+    }
+  };
+  fetchUserInformation();
+}, [login]);
   return (
     <div className="container">
       <Link to="/" className="back">
